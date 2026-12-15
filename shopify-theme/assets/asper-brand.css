@@ -1,0 +1,19 @@
+:root {
+  --font-heading-family: Georgia, "Times New Roman", serif !important;
+  --font-heading-style: normal;
+  --font-heading-weight: 400;
+}
+
+.header__heading-logo.asper-default-logo {
+  width: 100%;
+  height: auto;
+  max-height: 6rem;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+@media screen and (max-width: 749px) {
+  .header__heading-logo.asper-default-logo {
+    max-height: 4.5rem;
+  }
+}

@@ -1,24 +1,26 @@
 # Asper Beauty Shopify theme
 
-This is a native Shopify Online Store 2.0 theme scaffold using Dawn's JSON-template and section model. It reads products and product images directly from Shopify, so products imported into the store appear in the product and collection templates without a separate frontend sync.
+This theme is based on Shopify Dawn 16.2.0 at upstream commit `ff017e5`. Dawn's upstream license and full theme structure are included. Asper defaults add the store's burgundy, ivory, and gold palette, logo, hero artwork, announcement, and storefront copy while keeping Dawn's native sections, product forms, search, cart drawer, collection filters, and responsive behavior.
 
-## Upload the products
+Products and product images are served by Shopify. The home page's featured collection defaults to **All products**, so the imported catalog can appear without a manual collection assignment.
 
-The prepared Shopify product CSV is `../Orgnized Products/shopify-import.csv`. It contains 4,312 rows across 4,282 product handles, and every row has an image URL. Import it from **Shopify admin → Products → Import**. Review the import preview and inventory values before confirming; importing products changes the live catalog.
+## Import the catalog
 
-## Preview and publish the theme
+The prepared Shopify product CSV is `../Orgnized Products/shopify-import.csv`. It contains 4,312 rows across 4,282 product handles; every row includes an image URL. In Shopify admin, choose **Products > Import**, upload the CSV, and review the preview and inventory values before confirming. This changes the live product catalog.
 
-Install the Shopify CLI, then run:
+## Preview and publish
+
+Install the Shopify CLI and authenticate to the store, then run:
 
 ```sh
 shopify theme check --path shopify-theme
 shopify theme dev --path shopify-theme
 ```
 
-Once reviewed in the preview, upload it as an unpublished theme:
+Upload as an unpublished theme after reviewing the preview:
 
 ```sh
 shopify theme push --path shopify-theme --unpublished
 ```
 
-Set the hero image, navigation menus, and featured collection in the theme editor before publishing. The public storefront URL supplied for this project could not be reached from the development environment, so this theme follows the Asper palette already present in the repository rather than claiming a pixel-exact copy of the live store.
+The logo and hero use local Asper assets by default; the Dawn theme editor can replace them. Connect the store's main menu and review language, country, shipping, payment, and policy settings before publishing.
