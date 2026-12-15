@@ -1,0 +1,34 @@
+<footer class="site-footer">
+  <div class="page-width footer-content">
+    <div>
+      <p class="footer-brand">{{ shop.name | escape }}</p>
+      <p>{{ section.settings.footer_text | escape }}</p>
+    </div>
+    <nav class="footer-menu" aria-label="Footer navigation">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+  <div class="page-width footer-bottom">
+    <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
+    {% if section.settings.show_payment_icons %}
+      <div class="payment-icons" aria-label="Accepted payment methods">
+        {% for type in shop.enabled_payment_types %}
+          {{ type | payment_type_svg_tag }}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "textarea", "id": "footer_text", "label": "Footer text", "default": "Thoughtfully selected beauty and wellness for every day." },
+    { "type": "link_list", "id": "menu", "label": "Footer menu", "default": "footer" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
+  ]
+}
+{% endschema %}

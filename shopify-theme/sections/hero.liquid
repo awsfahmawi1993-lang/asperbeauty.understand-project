@@ -1,0 +1,33 @@
+<section class="hero{% if section.settings.image == blank %} hero--plain{% endif %}">
+  {% if section.settings.image != blank %}
+    {{ section.settings.image | image_url: width: 2400 | image_tag: class: 'hero-image', widths: '750, 1100, 1600, 2000, 2400', sizes: '100vw', fetchpriority: 'high' }}
+  {% endif %}
+  <div class="hero-shade"></div>
+  <div class="hero-content page-width">
+    {% if section.settings.eyebrow != blank %}
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {% endif %}
+    <h1>{{ section.settings.heading | escape }}</h1>
+    {% if section.settings.text != blank %}
+      <p class="hero-copy">{{ section.settings.text | escape }}</p>
+    {% endif %}
+    {% if section.settings.button_label != blank and section.settings.button_link != blank %}
+      <a class="button button--light" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "ASPER BEAUTY" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Trusted care. Beautifully chosen." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Discover skincare, beauty and wellness selected with care." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop all products" },
+    { "type": "url", "id": "button_link", "label": "Button link", "default": "/collections/all" }
+  ],
+  "presets": [{ "name": "Editorial hero" }]
+}
+{% endschema %}

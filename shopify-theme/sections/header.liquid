@@ -1,0 +1,51 @@
+<header class="site-header">
+  <div class="announcement-bar">
+    {% if section.settings.announcement_link != blank %}
+      <a href="{{ section.settings.announcement_link }}">
+    {% endif %}
+    {{ section.settings.announcement | escape }}
+    {% if section.settings.announcement_link != blank %}
+      </a>
+    {% endif %}
+  </div>
+  <div class="header-main page-width">
+    <details class="mobile-menu">
+      <summary aria-label="Open menu"><span aria-hidden="true">Menu</span></summary>
+      <nav class="mobile-menu-panel" aria-label="Mobile navigation">
+        {% for link in section.settings.menu.links %}
+          <a href="{{ link.url }}">{{ link.title | escape }}</a>
+        {% endfor %}
+      </nav>
+    </details>
+    <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+      {% if section.settings.logo != blank %}
+        {{ section.settings.logo | image_url: width: 360 | image_tag: class: 'brand-logo', widths: '180, 240, 360', alt: shop.name }}
+      {% else %}
+        <span>{{ shop.name | escape }}</span>
+      {% endif %}
+    </a>
+    <nav class="desktop-menu" aria-label="Main navigation">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {% endfor %}
+    </nav>
+    <div class="header-actions">
+      <a href="{{ routes.search_url }}" aria-label="Search">Search</a>
+      <a href="{{ routes.cart_url }}" aria-label="Shopping bag, {{ cart.item_count }} items">
+        Bag <span class="cart-count">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Announcement", "default": "Authentic beauty and wellness, thoughtfully selected" },
+    { "type": "url", "id": "announcement_link", "label": "Announcement link" },
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}
